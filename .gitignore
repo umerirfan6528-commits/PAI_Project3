@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+file.env
+.env
+*.csv
+data/
+mlruns/
+tracking/
+*.zip
+.vercel/
+!results/test_scores.csv
+*.env
+.env.*
+*.tmp
+!results/mlflow_epochs.csv

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7fa">
+<title>ReelScore · TMDB rating predictor</title>
+<style>
+@font-face{font-family:DM;src:url(dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{--ink:#19192a;--muted:#656578;--accent:#5541d8;--paper:#f7f7fa;--line:#dedee8;--gold:#ffd675;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 DM,Arial,sans-serif}button,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0}button,a{touch-action:manipulation}button:hover{color:var(--accent)}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #9582f5;outline-offset:3px}button:disabled{opacity:.55;cursor:default}button svg,.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex-shrink:0}a{color:var(--accent)}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.13}h1{font-size:clamp(39px,5.2vw,65px);letter-spacing:-.06em;font-weight:730}h1 em{font-family:Georgia,serif;font-weight:400;color:var(--accent);letter-spacing:-.055em}h2{font-size:22px;letter-spacing:-.04em}h3{font-size:17px;letter-spacing:-.02em}header{background:white;border-bottom:1px solid var(--line)}.wrap{max-width:1130px;padding:0 32px;margin:auto}
+.bar{height:78px;display:flex;align-items:center;gap:54px}.brand,.flex,.ghost,button,.action,.metric-head{display:flex;align-items:center;gap:8px}.brand{color:var(--ink);font-size:25px;font-weight:840;letter-spacing:-1.3px;text-decoration:none}.brand svg{width:37px;height:37px}nav{display:flex;height:100%;gap:32px}nav button{height:100%;position:relative;font-size:15px;font-weight:600;color:var(--muted)}nav button.active{color:var(--accent)}nav button.active:after{content:"";position:absolute;height:3px;bottom:0;background:currentColor;width:100%;border-radius:5px}.ghost{margin-left:auto;font-size:14px;font-weight:550;color:var(--muted)}
+.intro{padding:50px 0 30px}.intro p{margin-top:10px;color:var(--muted);font-size:17px}.ticket{display:grid;grid-template-columns:1.56fr 1fr;filter:drop-shadow(0 12px 22px rgba(34,30,82,.07)) drop-shadow(0 2px 2px rgba(34,30,82,.04))}.editor{min-width:0;background:white;padding:32px 36px;border:1px solid #e7e7ef;border-right:0;border-radius:22px 0 0 22px}.editor label{font-size:18px;font-weight:730;letter-spacing:-.4px}.editor .ghost{font-size:13px}.editor svg{width:17px;height:17px}.input{margin:14px 0 15px;border-radius:13px;border:1px solid #d8d8e3;background:#fcfcfe;overflow:hidden}.input:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #5b48da14}textarea{background:transparent;display:block;width:100%;padding:17px 19px 8px;resize:vertical;min-height:132px;max-height:345px;font-size:17px;line-height:1.65;outline:0!important;border:none}.bottom{padding:0 17px 12px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;gap:8px}.bottom span:last-child{flex-shrink:0}.error{color:#b82b39}.choices{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.choices button{font-weight:550;font-size:13px;color:#434357;border-radius:40px;padding:6px 13px;border:1px solid var(--line)}.choices button:hover,.choices button.selected{background:#f2f0ff;color:var(--accent);border-color:#beb6f4}.action{justify-content:center;width:100%;background:var(--accent);color:white;padding:14px 20px;min-height:54px;border-radius:12px;font-size:16px;font-weight:680;margin-top:26px;transition:background .2s}.action svg{width:20px;height:20px}.action:hover{color:white;background:#402bc2}
+.stub{position:relative;color:white;border-radius:0 22px 22px 0;background:radial-gradient(ellipse at 98% 0%,#4d407f 0%,transparent 70%),#22203f;isolation:isolate;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-width:0;padding:38px 32px;overflow:visible}.stub:before,.stub:after{content:"";position:absolute;width:32px;height:32px;left:-16px;background:var(--paper);border-radius:50%}.stub:before{top:-16px}.stub:after{bottom:-16px}.seam{position:absolute;top:20px;bottom:20px;left:0;border-left:2px dashed #c2bdeb88}.rings{position:absolute;inset:0;overflow:hidden;z-index:-1;border-radius:inherit}.rings:before,.rings:after{content:"";position:absolute;right:-135px;top:-170px;width:280px;height:280px;border-radius:50%;border:1px solid #b3a5f725;box-shadow:0 0 0 16px #9481de0a,0 0 0 17px #b3a5f722,0 0 0 33px #9481de0a,0 0 0 34px #b3a5f722,0 0 0 50px #9481de0a,0 0 0 51px #b3a5f722,0 0 0 67px #9481de0a,0 0 0 68px #b3a5f722}.rings:after{left:-200px;top:auto;bottom:-200px}.eyebrow{font:600 12px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#d8d1fd}.stars{display:flex;align-items:center;gap:5px;margin:13px 0 23px;color:var(--gold);max-width:100%}.stars svg{width:23px;height:23px}.score{display:flex;align-items:baseline;justify-content:center;gap:13px;line-height:1;margin-top:12px}.score strong{font-size:clamp(90px,8.5vw,122px);font-weight:660;letter-spacing:-.07em;font-variant-numeric:tabular-nums}.score span{color:#bfbada;font-size:29px;font-weight:450;letter-spacing:-.04em}.stub p{max-width:275px;color:#d3cee8;font-size:14px;line-height:1.55;border-top:1px dashed #ffffff45;padding:20px 0 0}.tick:before{content:"";width:6px;height:6px;display:inline-block;border-radius:50%;margin-right:8px;background:#6cddaf}
+.summary{display:flex;justify-content:space-between;align-items:center;margin:32px 2px;gap:24px}.stat{display:flex;flex-direction:column;gap:2px}.stat strong{font-size:23px;letter-spacing:-.045em;font-weight:730}.stat span{font-size:13px;color:var(--muted)}.summary .stat{flex:1;border-right:1px solid var(--line)}.link{color:var(--accent);font-size:14px;font-weight:670}.link:hover{text-decoration:underline}.link svg{width:17px}footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted);padding:21px 0 24px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}footer .icon{width:16px;height:16px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.metrics .stat,.panel{border:1px solid var(--line);background:white;border-radius:16px;padding:22px 24px}.metrics .stat strong{font-size:31px}.metrics .stat:first-child{background:#292647;color:white}.metrics .stat:first-child span{color:#dcd7ff}.panels{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:20px}.panel{min-width:0}.muted{font-size:14px;color:var(--muted);margin-top:8px}.scroller{overflow-x:auto}table{font-size:14px;width:100%;margin-top:14px;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}th,td{padding:9px 8px;border-bottom:1px solid #ededf4}th{font-size:12px;color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}.winner{background:#f0eefe;color:var(--accent);font-weight:680}.trial{font:inherit;text-decoration:underline;text-decoration-color:#a89ff0;text-underline-offset:3px;padding:1px 0}.selectedRow{box-shadow:inset 3px 0 var(--accent)}.panel h2{margin-bottom:6px}.chart{margin:22px 0 4px;width:100%;display:block}.pill{display:inline-flex;background:#eeebff;color:#4d37cf;padding:5px 10px;border-radius:30px;font-weight:600;font-size:12px}.panel .flex{justify-content:space-between;flex-wrap:wrap}.note{background:#f7f6fe;border-radius:12px;padding:16px;font-size:14px;line-height:1.6}.dataset{margin-bottom:28px}.dataset .muted{line-height:1.85}.dataset strong{color:var(--ink)}.dataset details{font-size:13px;margin-top:14px}.dataset summary{cursor:pointer;color:var(--accent);font-weight:600}.dataset code{overflow-wrap:anywhere;font-family:var(--mono);font-size:12px}dialog{color:var(--ink);border:none;box-shadow:0 15px 80px #18142e36;padding:28px;border-radius:20px;max-width:min(480px,92vw);max-height:90vh}dialog::backdrop{background:#10102669;backdrop-filter:blur(4px)}dialog p{color:var(--muted);margin-top:8px;font-size:15px}dialog h3{margin-top:23px}dialog .ghost{border-radius:50%;background:var(--paper);padding:8px}.pop{animation:pop .3s ease-out}@keyframes pop{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:910px){.wrap{padding:0 22px}.editor{padding:28px 24px}.stub{padding:30px 20px}.ticket{grid-template-columns:1.3fr 1fr}.bar{gap:28px}.panels{grid-template-columns:1fr}.metrics .stat{padding:16px}.stars{gap:3px}.stars svg{width:20px}.intro{padding:34px 0 25px}.summary{gap:16px}}
+@media(max-width:700px){.bar{height:auto;min-height:65px;flex-wrap:wrap;gap:0;padding-top:12px}.brand{font-size:22px}.brand svg{width:32px}.bar nav{order:3;width:100%;height:48px;margin-top:5px;gap:25px}.bar nav button{font-size:14px}.wrap{padding:0 16px}.bar.wrap{padding-top:12px}.intro{padding:26px 0 22px}.intro p{font-size:15px;line-height:1.5}.ticket{display:flex;flex-direction:column}.editor{padding:20px;border-radius:18px 18px 0 0;border-right:1px solid #e7e7ef}.stub{border-radius:0 0 18px 18px;min-height:250px;padding:27px 20px}.stub:before,.stub:after{width:24px;height:24px;top:-12px;bottom:auto;left:-12px}.stub:after{left:auto;right:-12px}.seam{inset:0 15px auto;border-top:2px dashed #c2bdeb88;border-left:0}.score strong{font-size:76px}.score span{font-size:23px}.score{margin-top:5px}.stars{margin:8px 0 12px}.stub p{font-size:13px;padding-top:12px}.choices>span{width:100%}.choices{gap:6px}.choices button{font-size:12px;padding:6px 10px}textarea{font-size:16px;min-height:120px;line-height:1.5;padding:13px 14px 6px}.action{margin-top:17px;min-height:48px;padding:10px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}.summary .stat:nth-child(3){border:0}.summary .link{grid-column:1/-1}.summary .stat span{font-size:12px}.summary .stat strong{font-size:21px}.metrics{grid-template-columns:1fr 1fr;gap:9px}.metrics .stat{padding:14px}.metrics .stat strong{font-size:27px}.panel{padding:18px 14px}.panel h2{font-size:19px}th,td{padding:9px 6px;font-size:12px}footer{font-size:12px}.link{font-size:14px}.eyebrow{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#missing{margin:48px 0;line-height:1.7}#missing p{font-size:16px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="i-graph" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-3m5 3V9m5 7V5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M9 15l1-4 9-9 3 3-9 9-4 1Z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+</defs></svg>
+<header><div class="bar wrap">
+<a class="brand" href="#predict"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#5946dc"/><g fill="#fff"><path d="M8 17h24v11a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z"/><path d="m7 11 22-5 1.4 5.4-22 5Z"/></g><path d="m12 9 4 5m4-7 4 6" stroke="#5946dc" stroke-width="2.5"/><path d="m18 21 6.5 3.6L18 28Z" fill="#5946dc"/></svg>ReelScore</a>
+<nav aria-label="Main navigation"><button id="navPredict" class="active"><svg><use href="#i-edit"/></svg>Predictor</button><button id="navExperiments"><svg><use href="#i-graph"/></svg>Experiments</button></nav>
+<button class="ghost" id="help"><svg><use href="#i-info"/></svg>How it works</button></div></header>
+<main class="wrap">
+<noscript>Please enable JavaScript for the rating predictor.</noscript>
+<div id="missing" hidden class="panel"><h2>Train the TMDB model first</h2><p class="muted">Run train.py with the Project 1 TMDB review CSV. When training finishes, refresh this page. The new model and its evaluation will appear here.</p></div>
+<section id="predict">
+<div class="intro"><h1>What’s the <em>rating?</em></h1><p>Paste a movie review to estimate the score its writer would give.</p></div>
+<div class="ticket">
+<form id="editor" class="editor">
+<div class="flex"><label for="review">Movie review</label><button type="button" class="ghost" id="clear"><svg><use href="#i-close"/></svg>Clear</button></div>
+<div class="input"><textarea id="review" maxlength="25000" rows="4" placeholder="Type or paste an English movie review…" aria-describedby="hint"></textarea><div class="bottom"><span id="hint" role="status"></span><span id="counter">0 / 25,000</span></div></div>
+<div class="choices"><span>Try a review</span><button type="button" data-sample="0">Positive</button><button type="button" data-sample="1">Mixed</button><button type="button" data-sample="2">Negative</button></div>
+<button type="submit" class="action" id="submit">Predict rating <svg><use href="#i-arrow"/></svg></button>
+</form>
+<aside class="stub" aria-live="polite" aria-atomic="true">
+<div class="seam"></div><div class="rings"></div>
+<span class="eyebrow">Estimated rating</span>
+<div class="score"><strong id="value">–</strong><span>/ 10</span></div>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<p id="explain">Enter a review to estimate its rating.</p>
+</aside></div>
+<div class="summary"><div class="stat"><strong id="total"></strong><span>Cleaned reviews</span></div><div class="stat"><strong id="ntrials"></strong><span>MLflow trials</span></div><div class="stat"><strong id="mae"></strong><span>Test MAE</span></div>
+<button id="see" class="link">View experiments <svg><use href="#i-arrow"/></svg></button></div>
+</section>
+<section id="experiments" hidden>
+<div class="intro"><h1>Model <em>experiments</em></h1><p>Compare training runs and explore the validation error at each epoch.</p></div>
+<div class="metrics">
+<div class="stat"><span>Test MAE</span><strong id="metricMAE"></strong><span>points out of 10</span></div>
+<div class="stat"><span>Test RMSE</span><strong id="rmse"></strong><span>points out of 10</span></div>
+<div class="stat"><span>Within one point</span><strong id="within"></strong><span>of the recorded rating</span></div>
+<div class="stat"><span>Median baseline MAE</span><strong id="base"></strong><span>lower is better</span></div></div>
+<div class="panels"><article class="panel"><h2>Trial comparison</h2><p class="muted">Select a trial to see its curve. The lowest validation MAE wins.</p>
+<div class="scroller"><table><thead><tr><th>Trial</th><th>Units</th><th>Learning rate</th><th>Dropout</th><th>Val. MAE</th></tr></thead><tbody id="trials"></tbody></table></div></article>
+<article class="panel"><div class="flex"><h2>Validation MAE</h2><span id="badge" class="pill"></span></div><p class="muted" id="settings"></p><svg class="chart" id="chart" role="img" viewBox="0 0 410 210"></svg><p id="chartnote" class="note"></p></article></div>
+<div class="panel dataset"><h2>Experiment details</h2><p class="muted" id="source"></p><p class="muted" id="split"></p><p class="muted">MLflow recorded every trial. The experiment used the validation set to select a checkpoint. The test set was scored afterward.</p>
+<details><summary>MLflow identifiers</summary><div id="ids"></div></details></div>
+</section>
+<footer><div class="flex"><svg class="icon"><use href="#i-lock"/></svg>Reviews stay in your browser</div><span>TMDB reviews · PyTorch &amp; MLflow</span></footer>
+</main>
+<dialog id="about" aria-labelledby="aboutTitle"><div class="flex"><h2 id="aboutTitle">How ReelScore works</h2><button class="ghost" id="closeHelp" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+<h3>01 &nbsp; Write a review</h3><p>Use a few sentences in English. The model estimates the score that this reviewer would give the movie.</p>
+<h3>02 &nbsp; Turn words into features</h3><p>TF-IDF gives familiar words and phrases a weight. Nine extra features capture praise, criticism and wording such as “not very good”. A PyTorch network learns how to combine these clues into a score out of 10.</p>
+<h3>03 &nbsp; Interpret the result</h3><p id="helpMetric"></p>
+<p>Short reviews, sarcasm and unfamiliar vocabulary can be misleading. Review text stays on this device.</p>
+<button class="action" id="goExperiment">Explore experiments <svg><use href="#i-arrow"/></svg></button></dialog>
+<script src="tmdb_model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

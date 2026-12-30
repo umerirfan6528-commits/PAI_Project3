@@ -1,0 +1,11 @@
+tracking/
+.venv/
+mlruns/
+__pycache__/
+*.csv
+*.env
+data/
+*.py
+requirements.txt
+results/
+*.sql
