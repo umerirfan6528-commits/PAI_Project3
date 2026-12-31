@@ -86,7 +86,7 @@ def extract(text):
             i += 1
             continue
 
-        # 'not very good' and 'not bad' reverse the opinion with a Smaller magnitude.
+        # 'not very good' and 'not bad' reverse the opinion with a smaller magnitude.
         factor = 1.0
         for back in range(i - 1, max(-1, i - 5), -1):
             prev = words[back]
