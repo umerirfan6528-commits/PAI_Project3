@@ -97,7 +97,7 @@ def fit_trial(train, val, width, lr, dropout):
 
 
 def export_web(model, vec, report):
-    # Plain numeric weights let the browser run the same network without a server.
+    # Plain Numeric weights let the browser run the same network without a server.
     def values(tensor):
         return tensor.detach().numpy().astype(float).round(8).tolist()
 
