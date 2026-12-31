@@ -7,7 +7,7 @@
     "cleaned_reviews": 2992,
     "export_count_checked": true
   },
-  "sizes": {
+  "sizes":{
     "train": 2094,
     "validation": 449,
     "test": 449
