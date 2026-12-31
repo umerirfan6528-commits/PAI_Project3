@@ -57,7 +57,7 @@ def load_reviews(path=None, *, stats=None):
     reviews = {}
     expected = None
     raw = skipped = duplicates = 0
-    with path.open(encoding="utf-8-sig", newline="") as stream:
+    with path.open(encoding="utf-8-sig",newline="") as stream:
         reader = csv.DictReader(stream)
         fields = reader.fieldnames or []
         text_key = next((k for k in ("review_text", "content", "text") if k in fields), None)
