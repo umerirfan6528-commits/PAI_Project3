@@ -52,7 +52,7 @@ def clean(text):
     return " ".join(re.findall("[a-z]{2,}", text))
 
 
-def load_reviews(path=None, *, stats=None):
+def load_reviews(path=None, *,stats=None):
     path = locate_csv(path)
     reviews = {}
     expected = None
